@@ -23,13 +23,17 @@ public class AuthController {
 
     @PostMapping("/register")
     public String registerUser(@ModelAttribute User user, Model model){
-        if (userService.emailExits(user.getEmail())){
+        if (userService.emailExists(user.getEmail())){
             model.addAttribute("error", "An account with this email already exits");
             return "register";
         }
         userService.registerUser(user);
-        return "redirect:/login_success";
+        return "redirect:/login?registered=true";
     }
 
-    
+    @GetMapping("/login")
+    public String showLoginForm() {
+        return "login";
+    }
+
 }
